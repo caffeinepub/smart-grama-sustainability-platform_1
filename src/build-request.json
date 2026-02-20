@@ -1,0 +1,210 @@
+{
+  "kind": "build_request",
+  "title": "Provide complete source code with detailed implementation",
+  "projectName": "Smart Grama Platform",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Generate complete backend API implementation with all REST endpoints for complaints, tree plantation, rainwater harvesting, and solar scheme modules including JWT authentication middleware and role-based access control",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "gives codes by like the query"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All CRUD endpoints are implemented for each module",
+        "JWT authentication middleware protects admin routes",
+        "Role-based authorization validates citizen vs admin access",
+        "API endpoints handle file uploads for photos and audio",
+        "Status update endpoints allow admin to change complaint/request states",
+        "Worker assignment endpoints are functional"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement complete frontend components for all four modules (complaints, tree plantation, rainwater harvesting, solar scheme) with form submission, file upload handling, and status display",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "gives codes by like the query"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each module has its own page with submission forms",
+        "Photo and audio file uploads are functional",
+        "Forms capture all required fields including geo-location",
+        "Status badges display current state with color coding",
+        "Validation ensures required fields are completed",
+        "Success/error messages display after submission"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create admin dashboard with complete analytics implementation including charts for complaints, tree survival rates, solar installations, and water projects with data fetched from backend",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "gives codes by like the query"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard displays total counts for all modules",
+        "Bar chart shows complaint categories",
+        "Pie chart displays status distribution",
+        "Line chart shows monthly activity trends",
+        "Tree survival rate percentage is calculated and displayed",
+        "Recent activity feed shows latest submissions",
+        "All data is fetched from backend APIs"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement Google Maps integration with markers for complaints (red), trees (green), and solar installations (yellow) including popup details and category filtering",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "gives codes by like the query"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Map displays all geo-tagged submissions as markers",
+        "Markers use correct colors: red for complaints, green for trees, yellow for solar",
+        "Clicking a marker shows popup with submission details",
+        "Filter controls allow showing/hiding categories",
+        "Map centers on village location",
+        "Current location button for citizens submitting requests"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create JWT-based authentication system with login/register pages, protected routes, and role-based navigation for citizen and admin users",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "gives codes by like the query"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Registration page captures name, email, password, and role",
+        "Login page authenticates users and stores JWT token",
+        "Protected routes redirect unauthenticated users to login",
+        "Admin routes are restricted to admin role only",
+        "Navigation menu adapts based on user role",
+        "Logout functionality clears authentication state"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement 'My Requests' page for citizens showing their submitted complaints and applications with status tracking and rating functionality for completed items",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "gives codes by like the query"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Page displays all submissions by logged-in citizen",
+        "Each item shows category, date, status, and description",
+        "Status badges are color-coded",
+        "Completed items show rating interface (1-5 stars)",
+        "Ratings are submitted to backend",
+        "Items are sorted by submission date (newest first)"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create admin management pages for reviewing all submissions, updating status, assigning workers, and uploading completion proof photos",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "gives codes by like the query"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can view all complaints, tree requests, water projects, and solar applications",
+        "Filter controls allow viewing by category and status",
+        "Status dropdown allows changing from Pending to In Progress to Completed",
+        "Worker assignment field enables entering worker name",
+        "Completion proof photo upload is available",
+        "All updates are saved to backend",
+        "Success confirmation displays after updates"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement government-style UI with header containing India emblem style logo, village name, navigation menu, language toggle (English/Telugu), and mobile-responsive layout using Tailwind CSS with saffron, green, and white color scheme",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "gives codes by like the query"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Header displays government-style logo and village name",
+        "Navigation includes Home, Report Issue, Tree, Water, Solar, My Requests, Admin Login",
+        "Language toggle switches between English and Telugu labels",
+        "Color scheme uses saffron (#FF9933), green (#138808), white, and appropriate text colors",
+        "Layout is fully responsive on mobile, tablet, and desktop",
+        "Status badges use distinct colors (yellow for pending, blue for in progress, green for completed)",
+        "Touch-friendly buttons on mobile devices"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use Motoko for backend implementation instead of Node.js/Express",
+    "Do not integrate external databases like MongoDB - use Internet Computer's stable storage",
+    "Do not implement real-time notifications with Socket.io - not supported",
+    "Do not integrate external authentication providers - use Internet Identity for authentication",
+    "Google Maps API integration must be client-side only",
+    "File uploads must use frontend handling with base64 encoding or similar approach"
+  ],
+  "nonGoals": [
+    "Firebase or Cloudinary integration",
+    "SMS notifications",
+    "Email services",
+    "PDF export functionality",
+    "Dark mode toggle",
+    "Multi-district scaling",
+    "AI-based features for image categorization",
+    "Forgot password functionality",
+    "Privacy policy and terms pages content",
+    "Government circular announcements section"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Government-style emblem logo with Ashoka Chakra inspired design for header (emblem-logo.dim_120x120.png)",
+      "Placeholder hero banner showing rural village landscape with modern digital elements (hero-banner.dim_1200x400.png)",
+      "Tree plantation icon in green showing sapling (tree-icon.dim_64x64.png)",
+      "Water drop icon in blue for rainwater harvesting (water-icon.dim_64x64.png)",
+      "Solar panel icon in yellow for solar scheme (solar-icon.dim_64x64.png)",
+      "Complaint report icon in red showing megaphone (complaint-icon.dim_64x64.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-20T13:11:15.529Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 8,
+    "implemented": 6,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Generate complete backend API implementation with all REST endpoints for complaints, tree plantation, rainwater harvesting, and solar scheme modules including JWT authentication middleware and role-based access control",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement complete frontend components for all four modules (complaints, tree plantation, rainwater harvesting, solar scheme) with form submission, file upload handling, and status display",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ComplaintPage.tsx",
+          "frontend/src/pages/TreePlantationPage.tsx",
+          "frontend/src/pages/RainwaterHarvestingPage.tsx",
+          "frontend/src/pages/SolarSchemePage.tsx",
+          "frontend/src/components/FileUpload.tsx",
+          "frontend/src/components/StatusBadge.tsx",
+          "frontend/src/hooks/useGeolocation.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ComplaintPage.tsx",
+          "frontend/src/pages/TreePlantationPage.tsx",
+          "frontend/src/pages/RainwaterHarvestingPage.tsx",
+          "frontend/src/pages/SolarSchemePage.tsx",
+          "frontend/src/components/StatusBadge.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Create admin dashboard with complete analytics implementation including charts for complaints, tree survival rates, solar installations, and water projects with data fetched from backend",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx",
+          "frontend/src/components/DashboardStats.tsx",
+          "frontend/src/components/ComplaintChart.tsx",
+          "frontend/src/components/ActivityFeed.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminDashboard.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Implement Google Maps integration with markers for complaints (red), trees (green), and solar installations (yellow) including popup details and category filtering",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/src/pages/MapView.tsx",
+          "frontend/src/components/MapFilters.tsx",
+          "frontend/src/hooks/useMapMarkers.ts"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Create JWT-based authentication system with login/register pages, protected routes, and role-based navigation for citizen and admin users",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LoginPage.tsx",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/components/ProtectedRoute.tsx",
+          "frontend/src/components/AccessDeniedScreen.tsx",
+          "frontend/src/hooks/useGetCallerUserProfile.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LoginPage.tsx",
+          "frontend/src/components/ProfileSetupModal.tsx",
+          "frontend/src/components/ProtectedRoute.tsx",
+          "frontend/src/components/AccessDeniedScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Implement 'My Requests' page for citizens showing their submitted complaints and applications with status tracking and rating functionality for completed items",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/MyRequestsPage.tsx",
+          "frontend/src/components/RatingInput.tsx",
+          "frontend/src/components/RequestCard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/MyRequestsPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Create admin management pages for reviewing all submissions, updating status, assigning workers, and uploading completion proof photos",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminManagementPage.tsx",
+          "frontend/src/components/AdminFilters.tsx",
+          "frontend/src/components/AdminTable.tsx",
+          "frontend/src/components/WorkerAssignmentInput.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminManagementPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Implement government-style UI with header containing India emblem style logo, village name, navigation menu, language toggle (English/Telugu), and mobile-responsive layout using Tailwind CSS with saffron, green, and white color scheme",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Header.tsx",
+          "frontend/src/components/Navigation.tsx",
+          "frontend/src/components/LanguageToggle.tsx",
+          "frontend/src/context/LanguageContext.tsx",
+          "frontend/src/components/Layout.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Header.tsx",
+          "frontend/src/context/LanguageContext.tsx",
+          "frontend/src/components/Layout.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/blob-storage/Mixin.mo",
+    "backend/blob-storage/Storage.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/complaint-icon.dim_64x64.png",
+    "frontend/public/assets/generated/emblem-logo.dim_120x120.png",
+    "frontend/public/assets/generated/hero-banner.dim_1200x400.png",
+    "frontend/public/assets/generated/solar-icon.dim_64x64.png",
+    "frontend/public/assets/generated/tree-icon.dim_64x64.png",
+    "frontend/public/assets/generated/water-icon.dim_64x64.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/AccessDeniedScreen.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/ProtectedRoute.tsx",
+    "frontend/src/components/StatusBadge.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/context/LanguageContext.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminDashboard.tsx",
+    "frontend/src/pages/AdminManagementPage.tsx",
+    "frontend/src/pages/ComplaintPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LoginPage.tsx",
+    "frontend/src/pages/MyRequestsPage.tsx",
+    "frontend/src/pages/RainwaterHarvestingPage.tsx",
+    "frontend/src/pages/SolarSchemePage.tsx",
+    "frontend/src/pages/TreePlantationPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-complete-frontend-components-for-all-four-modules-complaints-tree-plantation-rainwater-harvesting-solar-scheme-with-form-submission-file-upload-handling-and-status-display",
+      "featureTitle": "Implement complete frontend components for all four modules (complaints, tree plantation, rainwater harvesting, solar scheme) with form submission, file upload handling, and status display",
+      "files": [
+        "frontend/src/components/StatusBadge.tsx",
+        "frontend/src/pages/ComplaintPage.tsx",
+        "frontend/src/pages/RainwaterHarvestingPage.tsx",
+        "frontend/src/pages/SolarSchemePage.tsx",
+        "frontend/src/pages/TreePlantationPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-dashboard-with-complete-analytics-implementation-including-charts-for-complaints-tree-survival-rates-solar-installations-and-water-projects-with-data-fetched-from-backend",
+      "featureTitle": "Create admin dashboard with complete analytics implementation including charts for complaints, tree survival rates, solar installations, and water projects with data fetched from backend",
+      "files": [
+        "frontend/src/pages/AdminDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-jwt-based-authentication-system-with-login-register-pages-protected-routes-and-role-based-navigation-for-citizen-and-admin-users",
+      "featureTitle": "Create JWT-based authentication system with login/register pages, protected routes, and role-based navigation for citizen and admin users",
+      "files": [
+        "frontend/src/components/AccessDeniedScreen.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/components/ProtectedRoute.tsx",
+        "frontend/src/pages/LoginPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-my-requests-page-for-citizens-showing-their-submitted-complaints-and-applications-with-status-tracking-and-rating-functionality-for-completed-items",
+      "featureTitle": "Implement 'My Requests' page for citizens showing their submitted complaints and applications with status tracking and rating functionality for completed items",
+      "files": [
+        "frontend/src/pages/MyRequestsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-admin-management-pages-for-reviewing-all-submissions-updating-status-assigning-workers-and-uploading-completion-proof-photos",
+      "featureTitle": "Create admin management pages for reviewing all submissions, updating status, assigning workers, and uploading completion proof photos",
+      "files": [
+        "frontend/src/pages/AdminManagementPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-government-style-ui-with-header-containing-india-emblem-style-logo-village-name-navigation-menu-language-toggle-english-telugu-and-mobile-responsive-layout-using-tailwind-css-with-saffron-green-and-white-color-scheme",
+      "featureTitle": "Implement government-style UI with header containing India emblem style logo, village name, navigation menu, language toggle (English/Telugu), and mobile-responsive layout using Tailwind CSS with saffron, green, and white color scheme",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/context/LanguageContext.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

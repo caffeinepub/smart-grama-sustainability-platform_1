@@ -1,0 +1,23 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining all routes for the Smart Grama platform including home, login, complaints, tree plantation, water harvesting, solar scheme, my requests, and admin pages, wrapped with ThemeProvider and LanguageProvider.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper component that renders the Header, main content area with Outlet for nested routes, and Footer for consistent page structure across the application.",
+  "frontend/src/components/Header.tsx": "Government-style header component with emblem logo, platform name, responsive navigation menu, language toggle (English/Telugu), and Internet Identity login/logout button with role-based menu items.",
+  "frontend/src/components/Footer.tsx": "Footer component with platform information, quick links, contact details, social media icons, and attribution to caffeine.ai with UTM tracking parameters.",
+  "frontend/src/components/StatusBadge.tsx": "Reusable status badge component displaying color-coded status for complaints (resolved/pending) and reward claims (claimed/pending) with appropriate styling.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup, collecting name, email, and phone number with form validation and submission to backend, using showCloseButton={false} to prevent dismissal.",
+  "frontend/src/components/ProtectedRoute.tsx": "Route protection wrapper component that checks authentication status and optionally admin role, redirecting to login or showing access denied screen as needed.",
+  "frontend/src/components/AccessDeniedScreen.tsx": "Full-screen access denied message for unauthorized users attempting to access admin-only pages with return to home button.",
+  "frontend/src/pages/HomePage.tsx": "Landing page with hero section, module overview cards for all four initiatives (complaints, trees, water, solar), impact statistics, and call-to-action sections.",
+  "frontend/src/pages/LoginPage.tsx": "Login page with Internet Identity authentication, profile setup modal trigger for new users, and redirect logic after successful authentication.",
+  "frontend/src/pages/ComplaintPage.tsx": "Complaint submission page with form for description input, submission to backend, and display of user's submitted complaints with status badges.",
+  "frontend/src/pages/TreePlantationPage.tsx": "Tree plantation request page with form for location and tree counts (minimum 10 trees, 5 fruit trees), reward claiming functionality, and display of user's plantation requests.",
+  "frontend/src/pages/RainwaterHarvestingPage.tsx": "Rainwater harvesting application page with description form, reward claiming, and list of user's submitted harvesting requests with status tracking.",
+  "frontend/src/pages/SolarSchemePage.tsx": "Solar scheme application page with government scheme information banner, description form, reward claiming, and display of user's solar applications.",
+  "frontend/src/pages/MyRequestsPage.tsx": "Protected page displaying all user's submissions across all modules (complaints, trees, water, solar) in a unified view with proper TypeScript type narrowing for union types, type indicators and status badges.",
+  "frontend/src/pages/AdminDashboard.tsx": "Admin-only dashboard with statistics cards, bar chart for module submissions, pie chart for complaint status distribution, and detailed sustainability impact metrics.",
+  "frontend/src/pages/AdminManagementPage.tsx": "Admin-only management page with table view of all complaints and functionality to mark complaints as resolved with real-time updates.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including profile management, complaints, plantations, harvesting, and solar schemes with proper cache invalidation.",
+  "frontend/src/context/LanguageContext.tsx": "Language context provider with English and Telugu translations, toggle functionality, and translation helper function for bilingual UI support.",
+  "frontend/src/index.css": "Global styles with OKLCH color system defining government color scheme (saffron, green, white), status colors (pending, in-progress, completed), and custom utility classes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with government color palette, status colors, touch-friendly minimum sizes, and custom design tokens for consistent styling."
+}

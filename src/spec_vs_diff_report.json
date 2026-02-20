@@ -1,0 +1,190 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-20T13:11:15.525Z",
+  "summary": "The implementation covers core authentication, data models, and basic CRUD operations for all modules (complaints, tree plantation, rainwater harvesting, solar schemes). However, several key requirements are missing or incomplete, including JWT authentication (Internet Identity is used instead), file uploads, Google Maps integration, comprehensive admin dashboard analytics/charts, geo-location capture, worker assignment, rating functionality, language toggle implementation, and status workflow management.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "JWT authentication middleware and role-based access control",
+      "reason": "The backend uses Internet Identity Principal-based authentication instead of JWT tokens. No JWT middleware or token-based authentication is implemented.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "API endpoints handle file uploads for photos and audio",
+      "reason": "No file upload handling is implemented in the backend. The backend includes blob storage mixins but no endpoints for photo/audio uploads are visible in the truncated code.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-1",
+      "requirement": "Worker assignment endpoints are functional",
+      "reason": "No worker assignment fields or endpoints are present in the backend data models or API.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Photo and audio file uploads are functional",
+      "reason": "The frontend submission forms do not include file upload inputs for photos or audio files.",
+      "evidence": [
+        "frontend/src/pages/ComplaintPage.tsx",
+        "frontend/src/pages/TreePlantationPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Forms capture geo-location",
+      "reason": "No geo-location capture implementation is visible in the submission forms.",
+      "evidence": [
+        "frontend/src/pages/ComplaintPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Line chart shows monthly activity trends",
+      "reason": "The admin dashboard only shows bar and pie charts. No line chart for monthly trends is implemented.",
+      "evidence": [
+        "frontend/src/pages/AdminDashboard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Recent activity feed shows latest submissions",
+      "reason": "No recent activity feed component is visible in the admin dashboard implementation.",
+      "evidence": [
+        "frontend/src/pages/AdminDashboard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Google Maps integration with markers for complaints, trees, and solar installations",
+      "reason": "No Google Maps integration or map component is present in any of the provided files.",
+      "evidence": []
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Completed items show rating interface (1-5 stars)",
+      "reason": "The My Requests page is listed in routing but the file content is not provided. No rating functionality is visible in the diff.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Ratings are submitted to backend",
+      "reason": "No rating submission endpoints or mutations are present in the backend or frontend hooks.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Status dropdown allows changing from Pending to In Progress to Completed",
+      "reason": "The data models only support boolean isResolved/rewardClaimed fields, not a three-state workflow (Pending/In Progress/Completed).",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/pages/AdminManagementPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Worker assignment field enables entering worker name",
+      "reason": "No worker assignment functionality is visible in the admin management interface.",
+      "evidence": [
+        "frontend/src/pages/AdminManagementPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "requirement": "Completion proof photo upload is available",
+      "reason": "No completion proof photo upload interface is present in the admin management page.",
+      "evidence": [
+        "frontend/src/pages/AdminManagementPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Language toggle switches between English and Telugu labels",
+      "reason": "While language toggle button exists, only a minimal set of translations is implemented (navigation items only). Module-specific content, forms, and pages lack Telugu translations.",
+      "evidence": [
+        "frontend/src/context/LanguageContext.tsx",
+        "frontend/src/pages/ComplaintPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Status badges use distinct colors (yellow for pending, blue for in progress, green for completed)",
+      "reason": "StatusBadge component only handles two states (resolved/pending or rewardClaimed/pending), not the three-state system specified. No 'In Progress' state with blue color exists.",
+      "evidence": [
+        "frontend/src/components/StatusBadge.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "ThemeProvider with dark mode support",
+      "reason": "The BuildRequest explicitly lists 'Dark mode toggle' as a non-goal, but the implementation includes ThemeProvider and dark theme CSS variables.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ]
+    },
+    {
+      "description": "Social media links in footer (Facebook, X/Twitter, Instagram)",
+      "reason": "Social media integration was not requested in the BuildRequest and adds functionality beyond the specified scope.",
+      "evidence": [
+        "frontend/src/components/Footer.tsx"
+      ]
+    },
+    {
+      "description": "ProfileSetupModal for first-time user profile creation",
+      "reason": "While user profiles are mentioned in the authentication requirement, a mandatory profile setup modal workflow was not specified in the requirements.",
+      "evidence": [
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/pages/LoginPage.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.85,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AccessDeniedScreen.tsx",
+    "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/components/ProfileSetupModal.tsx",
+    "frontend/src/components/ProtectedRoute.tsx",
+    "frontend/src/components/StatusBadge.tsx",
+    "frontend/src/context/LanguageContext.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AdminDashboard.tsx",
+    "frontend/src/pages/AdminManagementPage.tsx",
+    "frontend/src/pages/ComplaintPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/LoginPage.tsx",
+    "frontend/src/pages/MyRequestsPage.tsx",
+    "frontend/src/pages/RainwaterHarvestingPage.tsx",
+    "frontend/src/pages/SolarSchemePage.tsx",
+    "frontend/src/pages/TreePlantationPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

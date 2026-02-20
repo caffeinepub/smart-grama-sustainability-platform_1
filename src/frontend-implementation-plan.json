@@ -1,0 +1,283 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Smart Grama Platform Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Implement complete frontend components for complaints, tree plantation, rainwater harvesting, and solar scheme modules with form submission and status display",
+      "acceptanceCriteria": [
+        "Each module has its own page with submission forms",
+        "Photo and audio file uploads are functional using blob-storage component",
+        "Forms capture all required fields including geo-location",
+        "Status badges display current state with color coding",
+        "Validation ensures required fields are completed",
+        "Success/error messages display after submission"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ComplaintPage.tsx",
+          "operation": "create",
+          "description": "Create complaint submission page with form for description, photo upload using blob-storage component's ExternalBlob.fromBytes() with progress tracking, audio upload, geo-location capture. Include status display with color-coded badges (yellow for pending, green for resolved). Use backend methods submitComplaint() and getComplaints(). Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/TreePlantationPage.tsx",
+          "operation": "create",
+          "description": "Create tree plantation request page with form for location, number of trees, number of fruit trees, photo upload using blob-storage component. Include status display and reward claim functionality. Use backend methods submitPlantation(), getPlantations(), and claimTreeReward()."
+        },
+        {
+          "path": "frontend/src/pages/RainwaterHarvestingPage.tsx",
+          "operation": "create",
+          "description": "Create rainwater harvesting request page with form for description, photo upload using blob-storage component. Include status and reward tracking. Use backend methods submitHarvesting(), getHarvestings(), and claimHarvestingReward()."
+        },
+        {
+          "path": "frontend/src/pages/SolarSchemePage.tsx",
+          "operation": "create",
+          "description": "Create solar scheme application page with form for description, photo upload using blob-storage component. Include status and reward tracking. Use backend methods submitSolar(), getSolarSchemes(), and claimSolarReward()."
+        },
+        {
+          "path": "frontend/src/components/FileUpload.tsx",
+          "operation": "create",
+          "description": "Create reusable file upload component supporting photo and audio files with preview, progress tracking using blob-storage component's withUploadProgress() method, and validation (max size, file types). Returns ExternalBlob instance for backend submission."
+        },
+        {
+          "path": "frontend/src/components/StatusBadge.tsx",
+          "operation": "create",
+          "description": "Create status badge component with color coding: yellow background for pending, blue for in progress, green for completed/resolved. Accept status prop and display appropriate text and styling."
+        },
+        {
+          "path": "frontend/src/hooks/useGeolocation.ts",
+          "operation": "create",
+          "description": "Create custom hook for capturing user's current geo-location using browser Geolocation API. Return latitude, longitude, loading state, and error state. Handle permission denials gracefully."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Create admin dashboard with analytics including charts for complaints, tree survival rates, solar installations, and water projects",
+      "acceptanceCriteria": [
+        "Dashboard displays total counts for all modules",
+        "Bar chart shows complaint categories",
+        "Pie chart displays status distribution",
+        "Line chart shows monthly activity trends",
+        "Tree survival rate percentage is calculated and displayed",
+        "Recent activity feed shows latest submissions",
+        "All data is fetched from backend APIs"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminDashboard.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard page displaying total counts, charts (bar, pie, line), tree survival rate calculation, and recent activity feed. Fetch data from backend methods getComplaints(), getPlantations(), getHarvestings(), getSolarSchemes(). Protect with authorization component guard checking isCallerAdmin(). Use recharts or similar charting library for visualizations."
+        },
+        {
+          "path": "frontend/src/components/DashboardStats.tsx",
+          "operation": "create",
+          "description": "Create dashboard statistics component displaying count cards for total complaints, plantations, harvesting projects, and solar installations. Accept data props and render grid layout with icons from frontend/public/assets/generated/ (complaint-icon.dim_64x64.png, tree-icon.dim_64x64.png, water-icon.dim_64x64.png, solar-icon.dim_64x64.png)."
+        },
+        {
+          "path": "frontend/src/components/ComplaintChart.tsx",
+          "operation": "create",
+          "description": "Create bar chart component for complaint categories using recharts library. Accept complaints data and group by resolved/pending status. Display with color-coded bars."
+        },
+        {
+          "path": "frontend/src/components/ActivityFeed.tsx",
+          "operation": "create",
+          "description": "Create recent activity feed component showing latest 10 submissions across all modules. Sort by submission date descending. Display item type, description excerpt, and timestamp."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement Google Maps integration with colored markers for complaints, trees, and solar installations with popup details and filtering",
+      "acceptanceCriteria": [
+        "Map displays all geo-tagged submissions as markers",
+        "Markers use correct colors: red for complaints, green for trees, yellow for solar",
+        "Clicking a marker shows popup with submission details",
+        "Filter controls allow showing/hiding categories",
+        "Map centers on village location",
+        "Current location button for citizens submitting requests"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MapView.tsx",
+          "operation": "create",
+          "description": "Create map view page using @react-google-maps/api library. Display markers for complaints (red), plantations (green), solar schemes (yellow). Fetch data from getComplaints(), getPlantations(), getSolarSchemes(). Include filter controls for showing/hiding categories. Center map on village coordinates. Add info windows on marker click showing submission details."
+        },
+        {
+          "path": "frontend/src/components/MapFilters.tsx",
+          "operation": "create",
+          "description": "Create map filter controls component with checkboxes for complaints, trees, rainwater, and solar categories. Include toggle all/none functionality. Pass filter state to parent MapView component."
+        },
+        {
+          "path": "frontend/src/hooks/useMapMarkers.ts",
+          "operation": "create",
+          "description": "Create custom hook to aggregate and format data from all modules into map marker format with coordinates, color, category, and details. Handle cases where geo-location data may be missing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create authentication system with login/register pages, protected routes, and role-based navigation",
+      "acceptanceCriteria": [
+        "Registration page captures name, email, password, and role",
+        "Login page authenticates users and stores JWT token",
+        "Protected routes redirect unauthenticated users to login",
+        "Admin routes are restricted to admin role only",
+        "Navigation menu adapts based on user role",
+        "Logout functionality clears authentication state"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LoginPage.tsx",
+          "operation": "create",
+          "description": "Create login page using authorization component's useInternetIdentity hook. Display Internet Identity login button. After authentication, check getCallerUserProfile() to determine if user profile setup is needed. Redirect authenticated users to home page. Use authorization component patterns from usage instructions."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create profile setup modal for first-time users. Display form for name, email, phone. Use saveCallerUserProfile() to save profile. Show modal only when isAuthenticated && isFetched && userProfile === null. Implement flash prevention pattern from authorization component usage."
+        },
+        {
+          "path": "frontend/src/components/ProtectedRoute.tsx",
+          "operation": "create",
+          "description": "Create protected route wrapper component using authorization component's useInternetIdentity hook. Check authentication status and redirect to login if not authenticated. For admin routes, additionally check isCallerAdmin() and show AccessDeniedScreen if unauthorized."
+        },
+        {
+          "path": "frontend/src/components/AccessDeniedScreen.tsx",
+          "operation": "create",
+          "description": "Create access denied screen component displaying message for unauthorized access attempts. Include button to return to home page. Style with government color scheme."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create custom hook for fetching caller user profile implementing the flash prevention pattern from authorization component usage. Use useActor() and useQuery with proper enabled condition and loading state logic to prevent profile setup modal flash."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement 'My Requests' page showing citizen's submitted items with status tracking and rating functionality",
+      "acceptanceCriteria": [
+        "Page displays all submissions by logged-in citizen",
+        "Each item shows category, date, status, and description",
+        "Status badges are color-coded",
+        "Completed items show rating interface (1-5 stars)",
+        "Ratings are submitted to backend",
+        "Items are sorted by submission date (newest first)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MyRequestsPage.tsx",
+          "operation": "create",
+          "description": "Create My Requests page filtering all submissions by current user's principal using identity.getPrincipal(). Fetch from getComplaints(), getPlantations(), getHarvestings(), getSolarSchemes() and filter by submittedBy field. Display with StatusBadge component. Sort by date descending. Show rating interface for completed items. Protect with ProtectedRoute requiring user role."
+        },
+        {
+          "path": "frontend/src/components/RatingInput.tsx",
+          "operation": "create",
+          "description": "Create star rating input component (1-5 stars) for completed requests. Display interactive stars, handle click events, submit rating to backend. Show success confirmation after submission."
+        },
+        {
+          "path": "frontend/src/components/RequestCard.tsx",
+          "operation": "create",
+          "description": "Create request card component displaying category, submission date, status badge, description excerpt, and rating input (if completed). Accept request data and render in consistent card layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create admin management pages for reviewing submissions, updating status, assigning workers, and uploading completion proof",
+      "acceptanceCriteria": [
+        "Admin can view all complaints, tree requests, water projects, and solar applications",
+        "Filter controls allow viewing by category and status",
+        "Status dropdown allows changing from Pending to In Progress to Completed",
+        "Worker assignment field enables entering worker name",
+        "Completion proof photo upload is available using blob-storage component",
+        "All updates are saved to backend",
+        "Success confirmation displays after updates"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminManagementPage.tsx",
+          "operation": "create",
+          "description": "Create admin management page displaying all submissions with filter controls by category and status. Show data table with columns for ID, category, submitter, status, worker, and actions. Protect with ProtectedRoute requiring admin role using isCallerAdmin(). Use resolveComplaint() for status updates. Include completion proof upload using blob-storage component's ExternalBlob."
+        },
+        {
+          "path": "frontend/src/components/AdminFilters.tsx",
+          "operation": "create",
+          "description": "Create admin filter controls component with dropdowns for category (all, complaints, trees, water, solar) and status (all, pending, in progress, completed). Pass filter state to parent component."
+        },
+        {
+          "path": "frontend/src/components/AdminTable.tsx",
+          "operation": "create",
+          "description": "Create admin data table component displaying submissions with inline editing for status dropdown, worker assignment input, and completion proof upload button. Handle update submissions to backend. Show success toast after updates."
+        },
+        {
+          "path": "frontend/src/components/WorkerAssignmentInput.tsx",
+          "operation": "create",
+          "description": "Create worker assignment input component with text field for entering worker name. Include save button and validation. Display current assigned worker if any."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement government-style UI with header, navigation, language toggle, and mobile-responsive layout using Tailwind CSS",
+      "acceptanceCriteria": [
+        "Header displays government-style logo and village name",
+        "Navigation includes Home, Report Issue, Tree, Water, Solar, My Requests, Admin Login",
+        "Language toggle switches between English and Telugu labels",
+        "Color scheme uses saffron (#FF9933), green (#138808), white, and appropriate text colors",
+        "Layout is fully responsive on mobile, tablet, and desktop",
+        "Status badges use distinct colors (yellow for pending, blue for in progress, green for completed)",
+        "Touch-friendly buttons on mobile devices"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "create",
+          "description": "Create header component with government emblem logo from frontend/public/assets/generated/emblem-logo.dim_120x120.png, village name 'Smart Grama Platform', navigation menu, language toggle (English/Telugu), and login/logout button using authorization component's useInternetIdentity. Style with saffron (#FF9933), green (#138808), and white colors. Make responsive with hamburger menu for mobile."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "create",
+          "description": "Create navigation menu component with links to Home, Report Issue (ComplaintPage), Tree (TreePlantationPage), Water (RainwaterHarvestingPage), Solar (SolarSchemePage), My Requests (MyRequestsPage), Admin Dashboard (conditional on admin role), Map View. Adapt menu items based on user role from getCallerUserRole(). Use React Router Link components."
+        },
+        {
+          "path": "frontend/src/components/LanguageToggle.tsx",
+          "operation": "create",
+          "description": "Create language toggle component switching between English and Telugu. Store language preference in React context or localStorage. Provide translation utility function for all UI labels. Initially support English with placeholder for Telugu translations."
+        },
+        {
+          "path": "frontend/src/context/LanguageContext.tsx",
+          "operation": "create",
+          "description": "Create language context providing current language state, toggle function, and translation helper. Export useLanguage hook for consuming components. Store translations object with English and Telugu labels."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create layout component wrapping Header, main content area, and optional footer. Apply consistent padding, background colors, and responsive breakpoints. Use as wrapper in App.tsx for all pages."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create home page displaying hero banner from frontend/public/assets/generated/hero-banner.dim_1200x400.png, welcome message, module overview cards with icons (frontend/public/assets/generated/complaint-icon.dim_64x64.png, tree-icon.dim_64x64.png, water-icon.dim_64x64.png, solar-icon.dim_64x64.png), and quick action buttons. Style with government color scheme."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with government color scheme: saffron (#FF9933), green (#138808), white. Define CSS custom properties for primary, secondary, accent colors. Set responsive breakpoints. Configure status colors: yellow for pending, blue for in progress, green for completed. Ensure touch-friendly button sizes (min 44px)."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind config with government color palette: saffron, green, white. Add custom spacing for touch targets. Configure responsive breakpoints. Add custom utility classes for status colors."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire all created pages into React Router. Wrap routes with Layout component. Configure routes: / (HomePage), /login (LoginPage), /complaints (ComplaintPage), /trees (TreePlantationPage), /water (RainwaterHarvestingPage), /solar (SolarSchemePage), /my-requests (MyRequestsPage wrapped in ProtectedRoute), /admin (AdminDashboard wrapped in ProtectedRoute with admin check), /admin/manage (AdminManagementPage wrapped in ProtectedRoute with admin check), /map (MapView). Wrap entire app with LanguageContext provider and QueryClientProvider."
+        }
+      ]
+    }
+  ]
+}

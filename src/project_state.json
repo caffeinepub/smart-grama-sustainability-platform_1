@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Smart Grama Sustainability Platform - A full-stack government-style digital platform connecting citizens and panchayat for sustainable development, featuring complaint reporting, tree plantation tracking, rainwater harvesting, and solar scheme applications with role-based authentication, admin dashboard, analytics, and map integration",
+  "architectural_notes": [
+    "Frontend: React.js with Vite/Next.js, Tailwind CSS, ShadCN/Material UI, Axios, Recharts/Chart.js, React Router, Framer Motion",
+    "Backend: Node.js + Express.js with JWT authentication and role-based access control",
+    "Database: MongoDB with Mongoose (or Firebase Firestore alternative)",
+    "Storage: Cloudinary or Firebase Storage for photos, audio, and documents",
+    "Maps: Google Maps API for geo-tagging and marker display",
+    "Authentication: JWT-based with bcrypt password hashing and protected routes",
+    "Deployment: Frontend on Vercel/Netlify, Backend on Render/Railway, Database on MongoDB Atlas",
+    "Architecture: REST API with role-based routing and modular database structure",
+    "UI Theme: Government-style with white/saffron/green color scheme and India emblem style",
+    "Mobile-first responsive design with card-based layout and touch-friendly interface"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Government-style emblem logo with Ashoka Chakra inspired design for header (emblem-logo.dim_120x120.png)\n- Placeholder hero banner showing rural village landscape with modern digital elements (hero-banner.dim_1200x400.png)\n- Tree plantation icon in green showing sapling (tree-icon.dim_64x64.png)\n- Water drop icon in blue for rainwater harvesting (water-icon.dim_64x64.png)\n- Solar panel icon in yellow for solar scheme (solar-icon.dim_64x64.png)\n- Complaint report icon in red showing megaphone (complaint-icon.dim_64x64.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-complete-frontend-components-for-all-four-modules-complaints-tree-plantation-rainwater-harvesting-solar-scheme-with-form-submission-file-upload-handling-and-status-display",
+      "title": "Implement complete frontend components for all four modules (complaints, tree plantation, rainwater harvesting, solar scheme) with form submission, file upload handling, and status display",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-admin-dashboard-with-complete-analytics-implementation-including-charts-for-complaints-tree-survival-rates-solar-installations-and-water-projects-with-data-fetched-from-backend",
+      "title": "Create admin dashboard with complete analytics implementation including charts for complaints, tree survival rates, solar installations, and water projects with data fetched from backend",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-jwt-based-authentication-system-with-login-register-pages-protected-routes-and-role-based-navigation-for-citizen-and-admin-users",
+      "title": "Create JWT-based authentication system with login/register pages, protected routes, and role-based navigation for citizen and admin users",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-my-requests-page-for-citizens-showing-their-submitted-complaints-and-applications-with-status-tracking-and-rating-functionality-for-completed-items",
+      "title": "Implement 'My Requests' page for citizens showing their submitted complaints and applications with status tracking and rating functionality for completed items",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-admin-management-pages-for-reviewing-all-submissions-updating-status-assigning-workers-and-uploading-completion-proof-photos",
+      "title": "Create admin management pages for reviewing all submissions, updating status, assigning workers, and uploading completion proof photos",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-government-style-ui-with-header-containing-india-emblem-style-logo-village-name-navigation-menu-language-toggle-english-telugu-and-mobile-responsive-layout-using-tailwind-css-with-saffron-green-and-white-color-scheme",
+      "title": "Implement government-style UI with header containing India emblem style logo, village name, navigation menu, language toggle (English/Telugu), and mobile-responsive layout using Tailwind CSS with saffron, green, and white color scheme",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Role-based authentication system with JWT, citizen and admin roles",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Complaint reporting module with photo/audio upload, geo-location, status tracking, and rating system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Tree plantation module with sapling requests, geo-tagging, survival tracking, and analytics",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Rainwater harvesting module with implementation requests, worker assignment, and impact tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Solar scheme application module with document upload, verification, and installation tracking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Admin dashboard with analytics, charts, map integration, and activity feed",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Google Maps integration with complaint/tree/solar markers and filtering",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Government-style UI with Tailwind CSS, mobile responsive design, and language toggle",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Photo and audio upload functionality using Cloudinary/Firebase Storage",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Real-time notifications, dark mode, PDF export, and reward system",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Generate complete backend API implementation with all REST endpoints for complaints, tree plantation, rainwater harvesting, and solar scheme modules including JWT authentication middleware and role-based access control",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Implement Google Maps integration with markers for complaints (red), trees (green), and solar installations (yellow) including popup details and category filtering",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Smart Grama Sustainability Platform",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
